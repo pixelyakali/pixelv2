@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --bg-day-plaster: #F4EFE6;
+    --bg-day-card: #E6DEC8;
+    --bg-night-shift: #161922;
+    --bg-night-card: #212634;
+    --ink-pixel: #262320;
+    --accent-collar-blue: #2B6CB0;
+    --accent-overtime: #E06D3B;
+    --status-token-green: #389E73;
+    --status-stress-red: #D64545;
+    --status-tea-amber: #D99B26;
+
+    --py-day-bg: var(--bg-day-plaster);
+    --py-card-bg: var(--bg-day-card);
+    --py-ink: var(--ink-pixel);
+    --py-night-bg: var(--bg-night-shift);
+    --py-night-card: var(--bg-night-card);
+    --py-cobalt: var(--accent-collar-blue);
+    --py-overtime: var(--accent-overtime);
+    --py-token: var(--status-token-green);
+    --py-alert: var(--status-stress-red);
+    --py-tea: var(--status-tea-amber);
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-day-plaster);
+    color: var(--ink-pixel);
+  }
+
+  html.dark body {
+    background-color: #0F1218;
+    color: #F4EFE6;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@keyframes pixel-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes pixel-screen-pulse {
+  0%, 100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+.animate-pixel-bob {
+  animation: pixel-bob 1.8s steps(2, end) infinite;
+}
+
+.animate-pixel-screen {
+  animation: pixel-screen-pulse 2.4s steps(2, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pixel-bob,
+  .animate-pixel-screen {
+    animation: none;
+  }
+}

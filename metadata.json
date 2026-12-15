@@ -1,0 +1,8 @@
+{
+  "name": "Remix PixelTeam Network",
+  "description": "Interactive pixel art web app to manage team members, assign roles, and visualize organizational relationship networks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
